@@ -1,1 +1,3 @@
-[Terminal](https://github.com/paradoxSid/notes/wiki#terminal)
+* [Terminal](https://github.com/paradoxSid/notes/wiki#terminal)
+> * [Python virtualenv](https://github.com/paradoxSid/notes/wiki/Python-virtualenv)
+> * [Basic Django Commands](https://github.com/paradoxSid/notes/wiki/Basic-Django-Commands)
