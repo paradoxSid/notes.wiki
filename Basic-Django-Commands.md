@@ -15,6 +15,7 @@ To create your app, make sure you’re in the same directory as `manage.py` and 
 ### Useful Makefile
 * Copy paste the below code snippet in a file name `Makefile` in the same directory as `manage.py`.
 * Run `make help` to see all the useful Django make commands.
+* **Remember to save all the python installed packages in a file named `./requirements/dev.txt`**
 ```Makefile
 VIRTUAL_ENV=.venv
 PYTHON_PATH=${VIRTUAL_ENV}/bin/
