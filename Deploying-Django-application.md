@@ -1,3 +1,5 @@
+## Method 1
+
 ### Prerequisites
 * Python `brew install python3`
 * pip
@@ -28,3 +30,12 @@ eb create django-env
 * Inside `ALLOWED_HOSTS` in your `Django's settings.py` add the above copied domain names.
 * Now deploy your Django app with `eb deploy`
 * You can open the app with `eb open`
+
+## Method 2
+
+* Setup aws ec2 instance with an Ubuntu machine.
+* In Security Groups add `Custom TCP` with `Port range: 8000 and 8080`.
+* Connect to aws instance via ssh.
+* In Django's `settings.py` set `ALLOWED_HOSTS = ['*']`.
+* Run Django with `python3 manage.py runserver 0.0.0.0:8000`.
+* You server is running at port `8000`, You can access it using your instance’s Public IPv4.
