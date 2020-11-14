@@ -39,3 +39,11 @@ eb create django-env
 * In Django's `settings.py` set `ALLOWED_HOSTS = ['*']`.
 * Run Django with `python3 manage.py runserver 0.0.0.0:8000`.
 * You server is running at port `8000`, You can access it using your instance’s Public IPv4.
+
+**To Keep The server running**
+* Install screen with `sudo apt-get install screen`
+* Create a new screen with `screen -S <screen_name>`
+* Run the Django application inside screen same as you would have ran it in without screen.
+* If you want to back to your main terminal press key shortcut `ctrl+a+d`.
+* To continue with a screen `screen -r <screen_name>`
+This way screen will keep the Django sever online even if you close the ssh client.
