@@ -7,6 +7,8 @@ From the command line, `cd` into a directory where you’d like to store your co
 ### Django create app
 To create your app, make sure you’re in the same directory as `manage.py` and type this command:
 * `python manage.py startapp <my_app_name>`
+### Super User
+* Create Django super user `python3 manage.py createsuperuser`
 ### Migrations
 * Create Django migrations `python3 manage.py makemigrations`
 * Run Django migrations `python3 manage.py migrate`
