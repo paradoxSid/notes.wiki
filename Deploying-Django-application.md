@@ -12,9 +12,18 @@
 * Create a file `./.ebextensions/django.config` and add the below lines to 
 ```
 container_commands:
+  01_collectstatic:
+    command: "source /var/app/venv/*/bin/activate && python3 manage.py collectstatic --noinput"
+    leader_only: true
+
 option_settings:
   aws:elasticbeanstalk:container:python:
-    WSGIPath: <PROJECT_NAME>.wsgi:application
+      WSGIPath: <PROJECT_NAME>.wsgi:application
+  aws:elasticbeanstalk:environment:proxy:staticfiles:
+      /static: static
+  aws:elasticbeanstalk:application:environment:
+      DJANGO_SETTINGS_MODULE: <PROJECT_NAME>.settings
+      PYTHONPATH: "/var/app/current:$PYTHONPATH"
 ```
 * Initialize eb cli with `eb init -p python-3.6 <PROJECT_NAME>`
   * Your `aws-access-id or aws-secret-key` can be found [here](https://console.aws.amazon.com/iam/home#/security_credential).
@@ -26,6 +35,7 @@ eb create <ANY_NAME>
 * Domain name of the new environment can be found with `eb status` under `CNAME`. Copy it.
 * Inside `ALLOWED_HOSTS` in your `Django's settings.py` add the above copied domain names.
 * Now deploy your Django app with `eb deploy`
+* To deploy staged changes i.e. yet to be commit `eb deploy --staged`
 * You can open the app with `eb open`
 
 ## Method 2
