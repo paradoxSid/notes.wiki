@@ -4,26 +4,23 @@
 * Python `brew install python3`
 * pip
 * virtualenv `pip3 install virtualenv` 
-* awsebcli `brew install awsebcli`
+* awsebcli `pip3 install awsebcli`
 
 ### Configure Django application
 * Go to the application base dir and activate virtualenv
 * Create a folder with `mkdir .ebextensions`
-* Create a file `./.ebextensions/db-migrate.config` and add the below lines to 
+* Create a file `./.ebextensions/django.config` and add the below lines to 
 ```
 container_commands:
-  01_migrate:
-    command: "django-admin.py migrate"
-    leader_only: true
 option_settings:
-  aws:elasticbeanstalk:application:environment:
-    DJANGO_SETTINGS_MODULE: ebdjango.settings
+  aws:elasticbeanstalk:container:python:
+    WSGIPath: <PROJECT_NAME>.wsgi:application
 ```
-* Initialize eb cli with `eb init -p python-3.6 plex-backend`
+* Initialize eb cli with `eb init -p python-3.6 <PROJECT_NAME>`
   * Your `aws-access-id or aws-secret-key` can be found [here](https://console.aws.amazon.com/iam/home#/security_credential).
 * Create an environment and deploy your application to it with eb create. 
 ```
-eb create django-env
+eb create <ANY_NAME>
 ```
 *** This may take upto 5 minutes ***
 * Domain name of the new environment can be found with `eb status` under `CNAME`. Copy it.
