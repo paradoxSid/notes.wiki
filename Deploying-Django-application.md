@@ -37,6 +37,18 @@ eb create <ANY_NAME>
 * Now deploy your Django app with `eb deploy`
 * To deploy staged changes i.e. yet to be commit `eb deploy --staged`
 * You can open the app with `eb open`
+* To terminate the current eb env `eb terminate`
+### Debug logs
+* The eb instance will automatically be setup with the ssh.
+* You can connect to the ssh with `eb ssh`.
+* In the ssh enter `cd /var/log/` to navigate to log directory.
+* In my experience with Beanstalk, there are three that are the most informative about deployment issues:
+```
+eb-engine.log
+cfn-init.log
+cfn-init-cmd.log
+```
+* To view last `100` lines from any file use `tail -n 100 <LOG_FILE>`.
 
 ## Method 2
 
